@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Travel Planner & Expense Splitter</title>
+
+<style>
+
+body {
+    font-family: Arial;
+    margin: 0;
+    background: linear-gradient(to right, #667eea, #764ba2);
+    color: #333;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+h2 {
+    margin-top: 0;
+    color: #5a67d8;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 20px;
+    background: #5a67d8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #434190;
+}
+
+.list {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f7f7f7;
+    border-radius: 8px;
+}
+
+.footer {
+    text-align: center;
+    padding: 10px;
+    color: white;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+🌍 Travel Itinerary Planner & Expense Splitter
+</header>
+
+<div class="container">
+
+<!-- Itinerary -->
+<div class="card">
+<h2>📍 Add Itinerary</h2>
+<input type="text" id="destination" placeholder="Destination">
+<textarea id="plan" placeholder="Day-wise plan"></textarea>
+<button onclick="addItinerary()">Add</button>
+
+<div id="itineraryList" class="list"></div>
+</div>
+
+<!-- Members -->
+<div class="card">
+<h2>👥 Add Members</h2>
+<input type="text" id="memberName" placeholder="Member name">
+<button onclick="addMember()">Add</button>
+
+<div id="memberList" class="list"></div>
+</div>
+
+<!-- Expenses -->
+<div class="card">
+<h2>💰 Add Expense</h2>
+<input type="text" id="expenseName" placeholder="Expense name">
+<input type="number" id="expenseAmount" placeholder="Amount">
+<button onclick="addExpense()">Add</button>
+
+<div id="expenseList" class="list"></div>
+</div>
+
+<!-- Summary -->
+<div class="card">
+<h2>📊 Expense Summary</h2>
+<p id="total">Total Expense: ₹0</p>
+<p id="perPerson">Per Person: ₹0</p>
+</div>
+
+</div>
+
+<div class="footer">
+Made by You 💙
+</div>
+
+<script>
+
+let members = [];
+let expenses = [];
+
+function addItinerary() {
+    let dest = document.getElementById("destination").value;
+    let plan = document.getElementById("plan").value;
+
+    if(dest === "" || plan === "") {
+        alert("Enter details!");
+        return;
+    }
+
+    let div = document.createElement("p");
+    div.innerHTML = "📍 " + dest + " - " + plan;
+
+    document.getElementById("itineraryList").appendChild(div);
+
+    document.getElementById("destination").value = "";
+    document.getElementById("plan").value = "";
+}
+
+function addMember() {
+    let name = document.getElementById("memberName").value;
+
+    if(name === "") {
+        alert("Enter name!");
+        return;
+    }
+
+    members.push(name);
+
+    let div = document.createElement("p");
+    div.innerHTML = "👤 " + name;
+
+    document.getElementById("memberList").appendChild(div);
+
+    document.getElementById("memberName").value = "";
+    updateSummary();
+}
+
+function addExpense() {
+    let name = document.getElementById("expenseName").value;
+    let amount = document.getElementById("expenseAmount").value;
+
+    if(name === "" || amount === "") {
+        alert("Enter expense details!");
+        return;
+    }
+
+    amount = parseFloat(amount);
+    expenses.push(amount);
+
+    let div = document.createElement("p");
+    div.innerHTML = "💸 " + name + " - ₹" + amount;
+
+    document.getElementById("expenseList").appendChild(div);
+
+    document.getElementById("expenseName").value = "";
+    document.getElementById("expenseAmount").value = "";
+
+    updateSummary();
+}
+
+function updateSummary() {
+    let total = expenses.reduce((a, b) => a + b, 0);
+    let perPerson = members.length > 0 ? total / members.length : 0;
+
+    document.getElementById("total").innerText = "Total Expense: ₹" + total;
+    document.getElementById("perPerson").innerText = "Per Person: ₹" + perPerson.toFixed(2);
+}
+
+</script>
+
+</body>
+</html>
